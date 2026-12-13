@@ -181,11 +181,16 @@ namespace ACTLogsUploader.Upload
 
         // Browser shims the FF Logs parser JS expects.
         private const string BrowserShimsJs = @"
+            var __hostWindow = {
+                postMessage: function(r) { __captureMessage(r); }
+            };
             var window = {
                 location: { search: '?id=1&gameContentDetectionEnabled=true&metersEnabled=false&liveFightDataEnabled=false' },
                 addEventListener: function(type, listener) { if (type === 'message') { this._messageListener = listener; } },
                 removeEventListener: function() {},
                 dispatchEvent: function() { return true; },
+                parent: __hostWindow,
+                top: __hostWindow,
                 _messageListener: null
             };
             var document = {
@@ -267,7 +272,7 @@ namespace ACTLogsUploader.Upload
                 var msg = JSON.parse(msgJson);
                 window._messageListener({
                     data: msg,
-                    source: { postMessage: function(r) { __captureMessage(r); } },
+                    source: window.parent,
                     origin: 'emulator'
                 });
                 __drainTimeouts();
