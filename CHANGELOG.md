@@ -3,6 +3,10 @@
 Versioning follows `MAJOR.MINOR.PATCH`. The release version is set by `<Version>` in
 `ACTLogsUploader.csproj` and tagged `vX.Y.Z`; each tag has a GitHub release with the build output.
 
+## 0.3.6
+
+- Fix FF Logs parser initialization failing with `Parser did not return a valid version` by providing `window.parent` as the message event source.
+
 ## 0.3.5
 
 - Match Archon App Lite 9.5.0 for desktop-client login.
