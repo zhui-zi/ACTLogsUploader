@@ -79,4 +79,4 @@ may conflict with the FF Logs Terms of Service. Use at your own risk.
 
 ## License
 
-Original work by Keita is licensed under [MITNC-1.0](LICENSE). See [NOTICE](NOTICE) for upstream attribution.
+MIT. See [NOTICE](NOTICE) for attribution.
